@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Image Header Editor</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+    }
+
+    canvas {
+      border: 2px solid #333;
+      margin-top: 20px;
+      max-width: 100%;
+    }
+
+    input, button, select {
+      padding: 10px;
+      margin: 5px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Add a Header to the Image</h2>
+
+<input type="text" id="textInput" placeholder="Type your heading here" oninput="drawImage()">
+<br>
+
+<label for="fontSelect">Font:</label>
+<select id="fontSelect" onchange="drawImage()">
+  <option value="Arial">Arial</option>
+  <option value="Verdana">Verdana</option>
+  <option value="Georgia">Georgia</option>
+  <option value="Tahoma">Tahoma</option>
+  <option value="Courier New">Courier New</option>
+</select>
+<br>
+
+<label for="fontSize">Font Size:</label>
+<input type="range" id="fontSize" min="20" max="100" value="40" oninput="drawImage()">
+<span id="fontSizeLabel">40</span> px
+<br>
+
+<label for="fontColor">Color:</label>
+<input type="color" id="fontColor" value="#ffffff" oninput="drawImage()">
+<br>
+
+<button onclick="downloadImage()">Download Image</button>
+
+<br>
+<canvas id="canvas"></canvas>
+
+<script>
+  const canvas = document.getElementById("canvas");
+  const ctx = canvas.getContext("2d");
+  const image = new Image();
+
+  image.src = "andy.jpeg"; // <-- put your image file name here
+  image.onload = function () {
+    canvas.width = image.width;
+    canvas.height = image.height;
+    drawImage();
+  };
+
+  function drawImage() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(image, 0, 0);
+
+    const text = document.getElementById("textInput").value;
+    const font = document.getElementById("fontSelect").value;
+    const size = document.getElementById("fontSize").value;
+    const color = document.getElementById("fontColor").value;
+
+    document.getElementById("fontSizeLabel").innerText = size;
+
+    ctx.font = size + "px " + font;
+    ctx.fillStyle = color;
+    ctx.textAlign = "center";
+    ctx.fillText(text, canvas.width / 2, 60); // Y coordinate = 60
+  }
+
+  function downloadImage() {
+    const link = document.createElement("a");
+    link.download = "edited-image.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  }
+</script>
+
+</body>
+</html>
